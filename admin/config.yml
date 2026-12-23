@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: migawebsite/seogeosem-site
+  branch: main
+  # 部署 OAuth 代理 Worker 后，把 base_url 改成你的 Worker 地址，例如：
+  # base_url: https://seogeosem-cms.xxx.workers.dev
+  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  auth_endpoint: auth
+
+local_backend: true
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+site_url: https://seogeosem.com
+display_url: https://seogeosem.com
+locale: zh-CN
+
+collections:
+  - name: blog
+    label: 行业博客
+    label_singular: 博客文章
+    folder: content/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}} · {{date}}"
+    fields:
+      - { label: 文章标题, name: title, widget: string }
+      - { label: 发布日期, name: date, widget: date, date_format: "YYYY-MM-DD" }
+      - { label: 栏目分类, name: category, widget: select, options: [出海观察, 实战技巧, 趋势解读, 建站指南, 效果优化, 案例观察], default: 实战技巧 }
+      - { label: 列表摘要, name: summary, widget: text, hint: "首页/资讯列表显示的一句话简介" }
+      - { label: 封面图, name: cover, widget: image, required: false }
+      - { label: 正文, name: body, widget: markdown }
